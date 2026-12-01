@@ -1,12 +1,6 @@
 import type { NextRequest } from "next/server";
 import { renderCertificatePng } from "@/lib/puppeteer-browser";
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+import { slugify } from "@/lib/slugify";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;

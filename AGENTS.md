@@ -86,10 +86,13 @@ explicit-only `autopilot` and `continuous`.
 - Build: `npm run build`
 - Production server: `npm run start`
 - Lint: `npm run lint`
+- Test: `npm run test`
+- Test (watch): `npm run test:watch`
 
-No test command is configured yet, so tests are not a required gate. Run
-`/tests` or `$tests` to add a runner and update this section with the real test
-commands.
+Tests are a gate for logic-bearing steps now that a real test command is
+declared (parsers, formatters, validators, id/slug builders). UI and
+integration-only steps (render/export routes, anything driving a real browser)
+stay exempt and ride on screenshot plus build evidence.
 
 Browser testing is also opt-in. Run `/tests browser` or `$tests browser` to add
 or normalize a browser harness and document its exact command as `Browser
