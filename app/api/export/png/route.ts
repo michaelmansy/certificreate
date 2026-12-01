@@ -3,13 +3,19 @@ import { renderCertificatePng } from "@/lib/puppeteer-browser";
 import { slugify } from "@/lib/slugify";
 
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
   const recipientName = searchParams.get("recipientName") ?? "";
   const course = searchParams.get("course") ?? "";
   const date = searchParams.get("date") ?? "";
   const instructorName = searchParams.get("instructorName") ?? "";
 
-  const printUrl = new URL("/print/certificate", origin);
+  // The print route is rendered by Puppeteer in the same process, so it's a
+  // same-container hop over plain HTTP on the port Next is actually bound to,
+  // not the request's public-facing origin (which behind a TLS-terminating
+  // proxy like Render's can carry an https: scheme that this internal port
+  // never serves).
+  const internalOrigin = `http://localhost:${process.env.PORT ?? "3000"}`;
+  const printUrl = new URL("/print/certificate", internalOrigin);
   printUrl.searchParams.set("recipientName", recipientName);
   printUrl.searchParams.set("course", course);
   printUrl.searchParams.set("date", date);
