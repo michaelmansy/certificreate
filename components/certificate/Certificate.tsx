@@ -27,7 +27,10 @@ export function Certificate({
   instructorName,
 }: CertificateProps) {
   return (
-    <div className="relative aspect-[1.414] w-[760px] bg-cert-bg p-[34px] font-sans text-cert-ink">
+    <div
+      id="certificate"
+      className="relative aspect-[1.414] w-[760px] bg-cert-bg p-[34px] font-sans text-cert-ink"
+    >
       <div className="absolute inset-[16px] border-[3px] border-cert-border-outer" />
       <div className="absolute inset-[24px] border border-cert-border-inner" />
 

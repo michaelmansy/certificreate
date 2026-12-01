@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Puppeteer's own config format: plain CommonJS, not application source.
+    ".puppeteerrc.cjs",
   ]),
 ]);
 

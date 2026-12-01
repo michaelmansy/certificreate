@@ -33,6 +33,13 @@ export function CertificateForm() {
   const [date, setDate] = useState("");
   const [instructorName, setInstructorName] = useState("");
 
+  const downloadHref = `/api/export/png?${new URLSearchParams({
+    recipientName,
+    course,
+    date,
+    instructorName,
+  }).toString()}`;
+
   return (
     <div className="flex w-full max-w-5xl flex-col gap-8 md:flex-row md:items-start">
       <div className="flex w-full flex-col gap-4 rounded-lg border border-border bg-surface p-6 md:w-80">
@@ -40,6 +47,13 @@ export function CertificateForm() {
         <Field label="Course" value={course} onChange={setCourse} />
         <Field label="Date" value={date} onChange={setDate} />
         <Field label="Instructor" value={instructorName} onChange={setInstructorName} />
+        <a
+          href={downloadHref}
+          download="certificate.png"
+          className="mt-2 rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-ink hover:bg-accent-hover"
+        >
+          Download PNG
+        </a>
       </div>
 
       <div className="flex flex-1 items-center justify-center">
